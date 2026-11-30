@@ -18,6 +18,21 @@ import { QUARTERLY_MULTIPLES, fetchLiveMultiples } from '../lib/liveMultiples'
 import type { RiskAlertInputs } from '../lib/intelligentGuardrails'
 import { enforceDecisionGuardrail, enforceInterpretationGuardrails, removeUnsupportedVixPointClaims, validateRiskAlerts, riskAlertSource, ORGANIZATION_DECISION_CONTEXT } from '../lib/intelligentGuardrails'
 
+// Source-backed actuals and forecast must stay in their respective quarters.
+const nvidia = BENCHMARKS.nvidiaDcRevenue
+assert.deepEqual(nvidia.numeric, { q3_dc_revenue_b: 107.6, q3_total_revenue_b: 115.8, q4_guidance_b: 130 })
+assert.equal(nvidia.sourceUrl, 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/')
+assert.equal(nvidia.source, 'NVIDIA Q3 FY2027 earnings (reported November 17, 2026)')
+assert.equal(nvidia.lastUpdated, '2026-11-29')
+assert.equal(nvidia.nextReviewDue, '2027-02-27')
+assert.match(nvidia.value, /\$107\.6B Q3 FY2027/)
+assert.match(nvidia.value, /Q4 guidance \$130\.0B ±3%/)
+assert.match(nvidia.notes, /quarter ended October 25, 2026/)
+assert.match(nvidia.notes, /forecast/)
+assert.ok(!nvidia.value.includes('Q2') && !nvidia.value.includes('Q3 guidance'))
+assert.ok(!BENCHMARKS.gpuSupplyStatus.source.includes('Q2'))
+assert.ok(!BENCHMARKS.gpuSupplyStatus.notes.includes('refresh that commentary'))
+
 // Use synthetic credentials only. No environment values enter diagnostic tests.
 const diagnosticError = new APIError(400, {
   type: 'error', error: { type: 'invalid_request_error', code: 'invalid_model', message: 'Model unavailable. x-api-key: sk-ant-synthetic-secret; Authorization: Bearer synthetic-token\ncontext: PRIVATE_MARKET_INPUT' },
