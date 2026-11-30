@@ -100,7 +100,7 @@ export const BENCHMARKS = {
     lastUpdated: '2026-11-29',
     nextReviewDue: '2027-02-27',
     reviewCadence: 'quarterly',
-    notes: 'NVIDIA Q3 FY2027 (quarter ended October 25, 2026). Total revenue was $115.8B (+103% YoY, +20% QoQ); Data Center revenue was $107.6B (+110% YoY, +21% QoQ). Q4 FY2027 total-revenue guidance is $130.0B ±3%; it is a forecast, includes an additional week and assumes no Data Center compute revenue from China. No standalone networking figure is added. Next review follows the documented 90-day cadence from this review, not a claimed earnings date.',
+    notes: 'NVIDIA Q3 FY2027 (quarter ended October 25, 2026). Total revenue was $115.8B (+103% YoY, +20% QoQ); Data Center revenue was $107.6B (+110% YoY, +21% QoQ). Q4 FY2027 total-revenue guidance is $130.0B ±3%; it is a forecast, includes an additional week and assumes no Data Center compute revenue from China.',
   } satisfies Benchmark,
 
 } satisfies { [key: string]: Benchmark }
