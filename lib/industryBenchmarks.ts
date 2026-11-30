@@ -26,18 +26,17 @@ export const BENCHMARKS = {
 
   gpuSupplyStatus: {
     value: 'H100 $2.40–$10.98/hr · H200 $3.85–$10.85/hr · B200 $5.99–$16.11/hr; availability varies materially by generation, provider, region, commitment, marketplace, and access model',
-    source: 'Thunder Compute selected published GPU rental comparisons (one vendor’s compilation; includes marketplace and reservation-only endpoints) — reviewed November 3, 2026 (H100, H200, B200); NVIDIA Q2 FY2027 earnings (NVIDIA-specific demand commentary)',
+    source: 'Thunder Compute selected published GPU rental comparisons (one vendor’s compilation; includes marketplace and reservation-only endpoints) — reviewed November 3, 2026 (H100, H200, B200)',
     sourceUrl: 'https://www.thundercompute.com/blog/nvidia-h100-pricing',
     sourceLinks: [
       { label: 'Thunder Compute — H100 pricing (November 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h100-pricing' },
       { label: 'Thunder Compute — H200 pricing (November 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h200-pricing' },
       { label: 'Thunder Compute — B200 pricing (November 2026)', url: 'https://www.thundercompute.com/blog/nvidia-b200-pricing' },
-      { label: 'NVIDIA — Q2 FY2027 earnings', url: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027' },
     ],
     lastUpdated: '2026-11-08',
     nextReviewDue: '2026-12-08',
     reviewCadence: 'monthly',
-    notes: 'November 3, 2026 selected comparisons from one GPU vendor: H100 $2.40–$10.98/GPU-hour; H200 $3.85–$10.85; B200 $5.99–$16.11. The H100 and H200 lows are marketplace endpoints whose host, storage, and bandwidth terms can vary; H200’s $10.85 Google Cloud endpoint is reservation-only. B200’s $16.11 Google Cloud endpoint is an on-demand-equivalent rate available through reservation, Spot, or Flex-start. Multi-GPU endpoints are normalized per GPU. These are not market-wide lows/highs or executable quotes. Availability language differs by provider and purchase model, so the benchmark does not characterize any generation as uniformly available or supply-constrained. Provider, commitment, marketplace, region, configuration, and ancillary-charge differences make the rental ranges non-comparable to hardware purchase prices. NVIDIA Q2 FY2027 is retained separately only for NVIDIA-specific demand and product-ramp commentary; refresh that commentary after NVIDIA reports Q3 FY2027.',
+    notes: 'November 3, 2026 selected comparisons from one GPU vendor: H100 $2.40–$10.98/GPU-hour; H200 $3.85–$10.85; B200 $5.99–$16.11. The H100 and H200 lows are marketplace endpoints whose host, storage, and bandwidth terms can vary; H200’s $10.85 Google Cloud endpoint is reservation-only. B200’s $16.11 Google Cloud endpoint is an on-demand-equivalent rate available through reservation, Spot, or Flex-start. Multi-GPU endpoints are normalized per GPU. These are not market-wide lows/highs or executable quotes. Availability language differs by provider and purchase model, so the benchmark does not characterize any generation as uniformly available or supply-constrained. Provider, commitment, marketplace, region, configuration, and ancillary-charge differences make the rental ranges non-comparable to hardware purchase prices. NVIDIA earnings are maintained separately in the NVIDIA Data Center Revenue benchmark; those company results do not establish current GPU rental availability.',
   } satisfies Benchmark,
 
   // ─── Data Center Supply/Demand ─────────────────────────────────────────────
@@ -94,14 +93,14 @@ export const BENCHMARKS = {
   // ─── NVIDIA Data Center Revenue ───────────────────────────────────────────
 
   nvidiaDcRevenue: {
-    value: '$89.0B Q2 FY2027 (+117% YoY, +18% QoQ) · Q3 guidance $108.0B ±2%',
-    numeric: { q2_dc_revenue_b: 89, q2_total_revenue_b: 96.2, q3_guidance_b: 108 },
-    source: 'NVIDIA Q2 FY2027 earnings (reported August 26, 2026)',
-    sourceUrl: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027',
-    lastUpdated: '2026-08-31',
-    nextReviewDue: '2026-11-25',
+    value: '$107.6B Q3 FY2027 (+110% YoY, +21% QoQ) · Q4 guidance $130.0B ±3%',
+    numeric: { q3_dc_revenue_b: 107.6, q3_total_revenue_b: 115.8, q4_guidance_b: 130 },
+    source: 'NVIDIA Q3 FY2027 earnings (reported November 17, 2026)',
+    sourceUrl: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/',
+    lastUpdated: '2026-11-29',
+    nextReviewDue: '2027-02-27',
     reviewCadence: 'quarterly',
-    notes: 'NVIDIA Q2 FY2027 (quarter ended July 26, 2026). Total revenue was $96.2B (+106% YoY, +18% QoQ); Data Center revenue was $89.0B (+117% YoY, +18% QoQ). Q3 FY2027 total-revenue guidance is $108.0B ±2%. Vera Rubin is in full production. NVIDIA did not disclose a directly comparable standalone networking figure under the new presentation, so none is shown.',
+    notes: 'NVIDIA Q3 FY2027 (quarter ended October 25, 2026). Total revenue was $115.8B (+103% YoY, +20% QoQ); Data Center revenue was $107.6B (+110% YoY, +21% QoQ). Q4 FY2027 total-revenue guidance is $130.0B ±3%; it is a forecast, includes an additional week and assumes no Data Center compute revenue from China.',
   } satisfies Benchmark,
 
 } satisfies { [key: string]: Benchmark }

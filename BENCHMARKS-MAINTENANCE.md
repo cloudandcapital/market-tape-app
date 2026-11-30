@@ -44,9 +44,11 @@ Five entries remain that require manual monthly, quarterly, or semi-annual revie
 | `dataCenterConstructionYoY` | Absorption +11.7% / construction +24.8% YoY · vacancy 1.4% | CBRE H1 2026 | Semi-annual |
 | `saas2021PeakMultiple` | 20x+ | Bessemer Cloud Index (historical) | Semi-annual |
 | `hyperscalerCapexTrend` | Expanding | Meta Q3 2026 plus current Amazon, Microsoft, Alphabet, and Oracle disclosures | Quarterly |
-| `nvidiaDcRevenue` | $89.0B Q2 FY2027 | NVIDIA financial results | Quarterly |
+| `nvidiaDcRevenue` | $107.6B Q3 FY2027 Data Center; Q4 total-revenue guidance $130B ±3% | NVIDIA November 17, 2026 financial results; reviewed November 29; next review February 27, 2027 | Quarterly |
 
 ### Where to find updated values
+
+**NVIDIA Data Center revenue** — Use the [Q3 FY2027 release](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/) for the quarter ended October 25, 2026: $107.6B Data Center revenue and $115.8B total revenue. Keep Q4 total-revenue guidance ($130B ±3%) separate from reported actuals. Q4 includes an additional week and the outlook assumes no Data Center compute revenue from China. The February 27 review date is 90 days after the November 29 source review, not a scheduled earnings announcement. Add exact period/value/source assertions when refreshing this entry.
 
 **GPU supply status** — Use NVIDIA earnings disclosures for supply commentary and a dated, transparent cloud-market survey for rental availability and pricing. Keep rental prices separate from hardware procurement and do not publish backlog or lead-time estimates unless the linked source states them directly. Review pricing and availability monthly, and refresh NVIDIA-specific commentary after each NVIDIA earnings call.
 
@@ -94,3 +96,5 @@ Run after each earnings season (mid-February, mid-May, mid-August, mid-November)
 5. Commit, push, deploy
 
 The `/sources` page at `/sources` reflects the current state of all benchmarks automatically — no separate documentation update needed.
+
+The NVIDIA Q2 earnings cross-reference was removed from the GPU-rental entry. Rental comparisons retain their existing November 8 review and December 8 due date; the NVIDIA revenue entry independently carries the newly checked Q3 results.
