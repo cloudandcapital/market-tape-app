@@ -150,12 +150,17 @@ test('hyperscaler benchmark carries the completed Q3 earnings refresh', () => {
   assert.ok(benchmark.sourceLinks?.some(link => link.label === 'Meta — Q3 2026 results'))
 })
 
-test('November benchmark refresh preserves historical and GPU source boundaries', () => {
-  assert.equal(BENCHMARKS.gpuSupplyStatus.lastUpdated, '2026-11-08')
-  assert.equal(BENCHMARKS.gpuSupplyStatus.nextReviewDue, '2026-12-08')
-  assert.match(BENCHMARKS.gpuSupplyStatus.value, /H100 \$2\.40–\$10\.98\/hr/)
-  assert.match(BENCHMARKS.gpuSupplyStatus.value, /H200 \$3\.85–\$10\.85\/hr/)
-  assert.match(BENCHMARKS.gpuSupplyStatus.notes, /not market-wide lows\/highs or executable quotes/)
+test('December GPU refresh preserves pricing scope and the historical benchmark', () => {
+  assert.equal(BENCHMARKS.gpuSupplyStatus.lastUpdated, '2026-12-06')
+  assert.equal(BENCHMARKS.gpuSupplyStatus.nextReviewDue, '2027-01-06')
+  assert.match(BENCHMARKS.gpuSupplyStatus.value, /H100 \$2\.99–\$12\.29\/GPU-hr/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.value, /H200 \$3\.99–\$10\.85\/GPU-hr/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.value, /B200 \$5\.99–\$16\.11\/GPU-hr/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.value, /excludes marketplace medians/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.value, /includes reservation-only\/equivalent endpoints/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.notes, /do not establish market-wide bounds, executable quotes/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.notes, /H200’s Google Cloud rate is reservation-only/)
+  assert.match(BENCHMARKS.gpuSupplyStatus.notes, /B200’s is an on-demand-equivalent rate/)
   assert.equal(BENCHMARKS.saas2021PeakMultiple.lastUpdated, '2026-11-08')
   assert.equal(BENCHMARKS.saas2021PeakMultiple.nextReviewDue, '2027-05-07')
   assert.equal(BENCHMARKS.saas2021PeakMultiple.value, '20x+')

@@ -40,7 +40,7 @@ Five entries remain that require manual monthly, quarterly, or semi-annual revie
 
 | Benchmark | Current Value | Source | Review Cadence |
 |-----------|---------------|--------|---------------|
-| `gpuSupplyStatus` | H100/H200/B200 sampled cloud price and availability ranges | Thunder Compute (November 2026; reviewed November 3; next review December 8) + NVIDIA earnings | Monthly |
+| `gpuSupplyStatus` | H100 $2.99–$12.29 / H200 $3.99–$10.85 / B200 $5.99–$16.11 per GPU-hour; selected provider rates, excluding marketplace medians | Thunder Compute December 2026 comparisons; checked December 6; next review January 6, 2027 | Monthly |
 | `dataCenterConstructionYoY` | Absorption +11.7% / construction +24.8% YoY · vacancy 1.4% | CBRE H1 2026 | Semi-annual |
 | `saas2021PeakMultiple` | 20x+ | Bessemer Cloud Index (historical) | Semi-annual |
 | `hyperscalerCapexTrend` | Expanding | Meta Q3 2026 plus current Amazon, Microsoft, Alphabet, and Oracle disclosures | Quarterly |
@@ -51,6 +51,8 @@ Five entries remain that require manual monthly, quarterly, or semi-annual revie
 **NVIDIA Data Center revenue** — Use the [Q3 FY2027 release](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/) for the quarter ended October 25, 2026: $107.6B Data Center revenue and $115.8B total revenue. Keep Q4 total-revenue guidance ($130B ±3%) separate from reported actuals. Q4 includes an additional week and the outlook assumes no Data Center compute revenue from China. The February 27 review date is 90 days after the November 29 source review, not a scheduled earnings announcement. Add exact period/value/source assertions when refreshing this entry.
 
 **GPU supply status** — Use NVIDIA earnings disclosures for supply commentary and a dated, transparent cloud-market survey for rental availability and pricing. Keep rental prices separate from hardware procurement and do not publish backlog or lead-time estimates unless the linked source states them directly. Review pricing and availability monthly, and refresh NVIDIA-specific commentary after each NVIDIA earnings call.
+
+The December 6 review uses selected provider endpoints from Thunder Compute’s December tables. Marketplace medians are excluded from the displayed ranges; the H100 table separately lists a $2.29 Vast.ai median. H200’s Google Cloud endpoint is reservation-only, and B200’s is an on-demand-equivalent rate for reservation, Spot, or Flex-start. Regional prices can fall outside the selected endpoints. Keep these qualifications with the values and retain NVIDIA earnings in their separate benchmark.
 
 **DC supply/demand** — CBRE North America Data Center Trends (published semi-annually). Also: JLL Data Center Outlook, CBRE Data Center Trends. The key metrics: absorption (demand) and construction pipeline, both in MW. Update twice a year after CBRE publishes.
 

@@ -25,18 +25,18 @@ export const BENCHMARKS = {
   // ─── GPU Supply Status ─────────────────────────────────────────────────────
 
   gpuSupplyStatus: {
-    value: 'H100 $2.40–$10.98/hr · H200 $3.85–$10.85/hr · B200 $5.99–$16.11/hr; availability varies materially by generation, provider, region, commitment, marketplace, and access model',
-    source: 'Thunder Compute selected published GPU rental comparisons (one vendor’s compilation; includes marketplace and reservation-only endpoints) — reviewed November 3, 2026 (H100, H200, B200)',
+    value: 'Selected provider rates: H100 $2.99–$12.29/GPU-hr · H200 $3.99–$10.85/GPU-hr · B200 $5.99–$16.11/GPU-hr; excludes marketplace medians; includes reservation-only/equivalent endpoints; availability and regional rates vary',
+    source: 'Thunder Compute December 2026 GPU rental comparisons (one vendor’s compilation; selected provider rates excluding marketplace medians) — reviewed December 6, 2026',
     sourceUrl: 'https://www.thundercompute.com/blog/nvidia-h100-pricing',
     sourceLinks: [
-      { label: 'Thunder Compute — H100 pricing (November 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h100-pricing' },
-      { label: 'Thunder Compute — H200 pricing (November 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h200-pricing' },
-      { label: 'Thunder Compute — B200 pricing (November 2026)', url: 'https://www.thundercompute.com/blog/nvidia-b200-pricing' },
+      { label: 'Thunder Compute — H100 pricing (December 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h100-pricing' },
+      { label: 'Thunder Compute — H200 pricing (December 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h200-pricing' },
+      { label: 'Thunder Compute — B200 pricing (December 2026)', url: 'https://www.thundercompute.com/blog/nvidia-b200-pricing' },
     ],
-    lastUpdated: '2026-11-08',
-    nextReviewDue: '2026-12-08',
+    lastUpdated: '2026-12-06',
+    nextReviewDue: '2027-01-06',
     reviewCadence: 'monthly',
-    notes: 'November 3, 2026 selected comparisons from one GPU vendor: H100 $2.40–$10.98/GPU-hour; H200 $3.85–$10.85; B200 $5.99–$16.11. The H100 and H200 lows are marketplace endpoints whose host, storage, and bandwidth terms can vary; H200’s $10.85 Google Cloud endpoint is reservation-only. B200’s $16.11 Google Cloud endpoint is an on-demand-equivalent rate available through reservation, Spot, or Flex-start. Multi-GPU endpoints are normalized per GPU. These are not market-wide lows/highs or executable quotes. Availability language differs by provider and purchase model, so the benchmark does not characterize any generation as uniformly available or supply-constrained. Provider, commitment, marketplace, region, configuration, and ancillary-charge differences make the rental ranges non-comparable to hardware purchase prices. NVIDIA earnings are maintained separately in the NVIDIA Data Center Revenue benchmark; those company results do not establish current GPU rental availability.',
+    notes: 'December comparisons checked December 6, 2026; source tables reviewed December 1. Selected provider endpoints: H100 Vultr $2.99 to Azure $12.29; H200 Hyperbolic $3.99 to Google Cloud $10.85; B200 Hyperbolic $5.99 to Google Cloud $16.11, in USD/GPU-hour. This review excludes changing marketplace medians from the ranges; the H100 table separately lists Vast.ai at $2.29. Regional rates can exceed the selected endpoints. H200’s Google Cloud rate is reservation-only; B200’s is an on-demand-equivalent rate for reservation, Spot, or Flex-start capacity. Multi-GPU nodes are normalized per GPU. These sampled rates do not establish market-wide bounds, executable quotes, uniform availability, or hardware purchase prices. Check configuration, commitment, storage and bandwidth terms. NVIDIA earnings remain a separate benchmark.',
   } satisfies Benchmark,
 
   // ─── Data Center Supply/Demand ─────────────────────────────────────────────
