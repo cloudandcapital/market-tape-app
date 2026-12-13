@@ -2,7 +2,7 @@
 
 import { useIntelligent } from './IntelligentProvider'
 import { riskAlertSource, validateRiskAlerts } from '@/lib/intelligentGuardrails'
-import { BENCHMARKS } from '@/lib/industryBenchmarks'
+import { BENCHMARKS, gpuBenchmarkCopy } from '@/lib/industryBenchmarks'
 import { type LiveMultiples, BASKETS, QUARTERLY_MULTIPLES } from '@/lib/liveMultiples'
 import BenchmarkTooltip from './BenchmarkTooltip'
 import DashboardIcon from './DashboardIcon'
@@ -109,7 +109,8 @@ export function FinOpsSignals() {
         {[
           { icon: 'cloud' as const, label: 'Cloud Spend', text: finopsSignals.cloudSpend },
           { icon: 'renewal' as const, label: 'SaaS Renewals', text: finopsSignals.saasRenewals },
-          { icon: 'infrastructure' as const, label: 'Infrastructure', text: finopsSignals.infrastructure },
+          // A cached brief can predate the latest benchmark review.
+          { icon: 'infrastructure' as const, label: 'Infrastructure', text: gpuBenchmarkCopy(BENCHMARKS.gpuSupplyStatus) },
         ].map(({ icon, label, text }) => (
           <div key={label} className="py-2.5 flex items-start gap-2">
             <DashboardIcon name={icon} />
@@ -156,7 +157,7 @@ export function HyperscalerCapex() {
         <CapexRow label="Hyperscaler spend" value={capexDirection} detail="Amazon, Microsoft, Alphabet, Meta, and Oracle investment direction; Google Finland infrastructure context."
           color={capexDirection.toLowerCase() === 'expanding' ? 'var(--theme-green, #4A6B5F)' : capexDirection.toLowerCase() === 'contracting' ? 'var(--theme-rose, #A93A33)' : 'var(--theme-muted, #666)'}
           tooltip={{ source: BENCHMARKS.hyperscalerCapexTrend.source, sourceUrl: BENCHMARKS.hyperscalerCapexTrend.sourceUrl, lastUpdated: BENCHMARKS.hyperscalerCapexTrend.lastUpdated }} />
-        <CapexRow label="GPU rental rates" value="Selected published rates" detail={`${BENCHMARKS.gpuSupplyStatus.value}. Thunder Compute, reviewed November 3, 2026; includes marketplace, reservation-only, and on-demand-equivalent endpoints.`} color="var(--theme-sand, #9A762A)"
+        <CapexRow label="GPU rental rates" value="Selected published rates" detail={gpuBenchmarkCopy(BENCHMARKS.gpuSupplyStatus)} color="var(--theme-sand, #9A762A)"
           tooltip={{ source: BENCHMARKS.gpuSupplyStatus.source, sourceUrl: BENCHMARKS.gpuSupplyStatus.sourceUrl, sourceLinks: BENCHMARKS.gpuSupplyStatus.sourceLinks, lastUpdated: BENCHMARKS.gpuSupplyStatus.lastUpdated }} />
         <CapexRow label="Data-center capacity" value="Tightening" detail={BENCHMARKS.dataCenterConstructionYoY.value} color="var(--theme-green, #4A6B5F)"
           tooltip={{ source: BENCHMARKS.dataCenterConstructionYoY.source, sourceUrl: BENCHMARKS.dataCenterConstructionYoY.sourceUrl, lastUpdated: BENCHMARKS.dataCenterConstructionYoY.lastUpdated }} />

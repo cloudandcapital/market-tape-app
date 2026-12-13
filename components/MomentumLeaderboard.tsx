@@ -1,6 +1,11 @@
 import type { LeaderboardEntry, Meta } from '@/lib/types'
 import { gradeColor } from '@/lib/data'
 
+function displayName({ short_name, name, ticker }: LeaderboardEntry) {
+  return [short_name, name].map(label => label?.trim())
+    .find(label => label && label.toUpperCase() !== ticker.toUpperCase()) || ticker
+}
+
 function MomentumList({ title, rows, tone }: { title: string; rows: LeaderboardEntry[]; tone: 'gain' | 'loss' }) {
   return (
     <section aria-labelledby={`momentum-${tone}`}>
@@ -14,7 +19,7 @@ function MomentumList({ title, rows, tone }: { title: string; rows: LeaderboardE
                 <a className="inline-flex min-h-8 items-center font-mono text-sm font-semibold text-charcoal underline decoration-charcoal/20 underline-offset-4 hover:decoration-charcoal" href={`https://finance.yahoo.com/quote/${encodeURIComponent(row.ticker)}/`} target="_blank" rel="noopener noreferrer" aria-label={`Research ${row.ticker} on Yahoo Finance`}>{row.ticker}</a>
                 <span className={`font-mono text-sm ${gradeColor(row.trend_grade)}`}>{row.trend_grade}</span>
               </div>
-              <p className="font-mono text-sm text-charcoal/65 truncate">{row.short_name}</p>
+              <p className="font-mono text-sm text-charcoal/65 truncate">{displayName(row)}</p>
             </div>
             <p className={`font-mono text-sm font-medium whitespace-nowrap ${tone === 'gain' ? 'text-sage-dark' : 'text-loss'}`}>{row.rs1m > 0 ? '+' : ''}{row.rs1m.toFixed(2)}</p>
           </div>

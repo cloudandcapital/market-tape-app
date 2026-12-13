@@ -6,7 +6,7 @@ import { validateMarketData, snapshotIsOld, yieldChangeBasisPoints } from '../li
 import { formatMarketSessionLabel } from '../lib/data'
 import { assertBriefResponse } from '../lib/briefValidation'
 import { removeUnsupportedVixPointClaims, validateRiskAlerts } from '../lib/intelligentGuardrails'
-import { BENCHMARKS } from '../lib/industryBenchmarks'
+import { BENCHMARKS, buildInfraContextBlock } from '../lib/industryBenchmarks'
 import CloudReview from '../components/CloudReview'
 import MacroContext from '../components/MacroContext'
 import TechConcentration from '../components/TechConcentration'
@@ -17,7 +17,8 @@ import { equityBreadth } from '../lib/equityBreadth'
 import { numberTone, signedNumber } from '../lib/numberFormat'
 import { aiComputeData, getSignedDollarSummary } from '../lib/aiCompute'
 import { buildContextData } from '../lib/marketContext'
-import { CloudValuations } from '../components/IntelligentSignals'
+import { CloudValuations, FinOpsSignals, HyperscalerCapex } from '../components/IntelligentSignals'
+import MomentumLeaderboard from '../components/MomentumLeaderboard'
 import { GET as getRetiredMorningBrief } from '../app/api/morning-brief/route'
 import { IntelligentCtx } from '../components/IntelligentProvider'
 import type { Meta, Snapshot, SnapshotRow } from '../lib/types'
@@ -148,6 +149,43 @@ test('hyperscaler benchmark carries the completed Q3 earnings refresh', () => {
   assert.ok(benchmark.sourceLinks?.some(link => link.label === 'Microsoft — FY2027 Q1 earnings'))
   assert.ok(benchmark.sourceLinks?.some(link => link.label === 'Alphabet — Q3 2026 earnings call'))
   assert.ok(benchmark.sourceLinks?.some(link => link.label === 'Meta — Q3 2026 results'))
+})
+
+test('dashboard, cached Lumen display and prompt follow the GPU record across reviews', () => {
+  const gpu = BENCHMARKS.gpuSupplyStatus
+  const original = gpu.lastUpdated
+  const cached = { finopsSignals: { infrastructure: 'Reviewed November 3, 2026' } } as BriefResponse
+  try {
+    for (const [iso, date] of [['2026-12-06', 'December 6, 2026'], ['2027-02-01', 'February 1, 2027']]) {
+      gpu.lastUpdated = iso
+      const dashboard = renderToStaticMarkup(createElement(HyperscalerCapex))
+      const lumen = renderToStaticMarkup(createElement(IntelligentCtx.Provider, {
+        value: { data: cached, loading: false, error: false, cachedAt: null, contextData: null, refresh() {} },
+      }, createElement(FinOpsSignals)))
+      for (const html of [dashboard, lumen]) {
+        assert.ok(html.includes(`${gpu.value}. Thunder Compute comparison reviewed ${date}`))
+        assert.doesNotMatch(html, /November 3|includes marketplace,/)
+      }
+      const prompt = buildInfraContextBlock({ publicCloud: '', saas: '', aiInfra: '' })
+      assert.ok(prompt.includes(`reviewed ${iso}`))
+    }
+  } finally {
+    gpu.lastUpdated = original
+  }
+})
+
+test('momentum shows short or full names in rank order and keeps a missing-name ticker', () => {
+  const { meta } = fixture()
+  const entry = (ticker: string, short_name: string, name: string, rs1m: number) => ({
+    ticker, short_name, name, rs1m, price: 100, price_date: '2026-12-11', price_source: 'fixture',
+    price_status: 'current' as const, intra_pct: 0, trend_grade: 'B' as const, tradingview_symbol: ticker,
+  })
+  meta.leaderboard.leaders = [entry('MKTX', 'MarketAxess', 'MarketAxess Holdings Inc.', 23.074),
+    entry('MSFT', ' msft ', 'Microsoft Corporation', 2)]
+  meta.leaderboard.laggards = [entry('ORCL', ' ', 'Oracle Corporation', -5), entry('XYZ', '', ' ', -3)]
+  const html = renderToStaticMarkup(createElement(MomentumLeaderboard, { meta }))
+  assert.match(html, />MarketAxess<.*\+23\.07.*>Microsoft Corporation<.*\+2\.00/)
+  assert.match(html, />Oracle Corporation<.*-5\.00.*>XYZ<\/p>.*-3\.00/)
 })
 
 test('December GPU refresh preserves pricing scope and the historical benchmark', () => {

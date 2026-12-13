@@ -26,7 +26,7 @@ export const BENCHMARKS = {
 
   gpuSupplyStatus: {
     value: 'Selected provider rates: H100 $2.99–$12.29/GPU-hr · H200 $3.99–$10.85/GPU-hr · B200 $5.99–$16.11/GPU-hr; excludes marketplace medians; includes reservation-only/equivalent endpoints; availability and regional rates vary',
-    source: 'Thunder Compute December 2026 GPU rental comparisons (one vendor’s compilation; selected provider rates excluding marketplace medians) — reviewed December 6, 2026',
+    source: 'Thunder Compute December 2026 GPU rental comparisons (one vendor’s compilation; selected provider rates excluding marketplace medians)',
     sourceUrl: 'https://www.thundercompute.com/blog/nvidia-h100-pricing',
     sourceLinks: [
       { label: 'Thunder Compute — H100 pricing (December 2026)', url: 'https://www.thundercompute.com/blog/nvidia-h100-pricing' },
@@ -105,6 +105,13 @@ export const BENCHMARKS = {
 
 } satisfies { [key: string]: Benchmark }
 
+export function gpuBenchmarkCopy(gpu: Benchmark): string {
+  const reviewed = new Date(gpu.lastUpdated).toLocaleDateString('en-US', {
+    timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric',
+  })
+  return `${gpu.value}. Thunder Compute comparison reviewed ${reviewed}. These rates do not establish a market-wide floor or a capacity quote.`
+}
+
 // ─── Prompt Context Builder ────────────────────────────────────────────────
 // Generates the infrastructure context block injected into Lumen prompts.
 // Live multiples (publicCloud, saas, aiInfra) are passed in from lib/liveMultiples.ts
@@ -129,7 +136,7 @@ export function buildInfraContextBlock(liveMultiples: {
 - SaaS Average NTM P/S (est.): ${liveMultiples.saas} (historical peak ${b.saas2021PeakMultiple.value} in 2021; do not infer present compression when current multiple is unavailable) [source: ${sourceNote('saas')}]
 - AI Infrastructure NTM P/S (est.): ${liveMultiples.aiInfra} [source: ${sourceNote('aiInfra')}]
 - Hyperscaler CapEx Trend: ${b.hyperscalerCapexTrend.value} [source: ${b.hyperscalerCapexTrend.source}]
-- GPU Supply Status: ${b.gpuSupplyStatus.value} [source: ${b.gpuSupplyStatus.source}]
+- GPU Supply Status: ${b.gpuSupplyStatus.value} [source: ${b.gpuSupplyStatus.source}, reviewed ${b.gpuSupplyStatus.lastUpdated}]
 - Data Center Supply/Demand: ${b.dataCenterConstructionYoY.value}; capacity remains tight because vacancy held steady at 1.4% versus year-end 2025 and most construction is preleased [source: ${b.dataCenterConstructionYoY.source}, updated ${b.dataCenterConstructionYoY.lastUpdated}]
 - NVIDIA Data Center Revenue: ${b.nvidiaDcRevenue.value} [source: ${b.nvidiaDcRevenue.source}]`
 }

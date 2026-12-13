@@ -146,7 +146,7 @@ const getCachedIntelligentBriefEntry = unstable_cache(
     data: await generateIntelligentBrief(context, multiples),
     cachedAt: Date.now(),
   })),
-  ['intelligent-brief-v26', INTELLIGENT_BRIEF_MODEL],
+  ['intelligent-brief-v27', INTELLIGENT_BRIEF_MODEL],
   { revalidate: false, tags: ['intelligent-brief'] },
 )
 
