@@ -1,23 +1,9 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Jost } from 'next/font/google'
 import './globals.css'
 import './color-mode.css'
 import './editorial.css'
 import { themeBootstrap } from '@/lib/color-mode'
 import SiteNav from '@/components/SiteNav'
-
-const playfair = Cormorant_Garamond({
-  variable: '--font-playfair',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-})
-
-const inter = Jost({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://market-tape.cloudandcapital.com'),
@@ -47,8 +33,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-color-mode="light" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
-      <head><meta name="theme-color" content="#F5EEE9" /><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
+    <html lang="en" data-color-mode="light" suppressHydrationWarning>
+      <head><meta name="theme-color" content="#FFF6ED" /><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body className="min-h-screen bg-cream text-charcoal antialiased">
         <SiteNav />
         <div className="tape-page-content">{children}</div>

@@ -39,23 +39,27 @@ export default async function Page() {
         {/* Page header — ABOVE the brief */}
         <header className="tape-hero">
           <div className="tape-hero-copy">
-            <h1>Markets, technology &amp; costs</h1>
-            <p>What the market is doing, where technology fits, and what to check in your cost planning.</p>
+            <h1>Which funds <em>beat the market?</em></h1>
+            <p>A fund can gain 3% and still trail the market. See which equity ETFs outpaced SPY, then dig into the sectors, cloud costs and AI spending behind the headlines.</p>
+            <nav className="fund-jumps" aria-label="Jump to fund data">
+              <a href="#fund-rankings">Fund rankings <span aria-hidden="true">↓</span></a>
+              <a href="#fund-comparison">Compare funds <span aria-hidden="true">↓</span></a>
+            </nav>
             <div className="tape-hero-actions">
-              <a href="#cost-connections" className="tape-text-link">How the numbers connect <Image src="/icons/arrow-right.svg" width={18} height={18} alt="" /></a>
-              <a href="https://cloudandcapital.com/insights/using-market-tape" className="tape-text-link">Read the guide <Image src="/icons/arrow-up-right.svg" width={16} height={16} alt="" /></a>
+              <a href="#cost-connections" className="tape-text-link">Market moves &amp; cloud costs <Image src="/icons/arrow-right.svg" width={18} height={18} alt="" /></a>
+              <a href="https://cloudandcapital.com/insights/using-market-tape" className="tape-text-link">Read the snapshot with me <Image src="/icons/arrow-up-right.svg" width={16} height={16} alt="" /></a>
               <a href="/sources" className="tape-text-link">Sources</a>
             </div>
           </div>
           <div className="tape-hero-art" aria-hidden="true">
-            <Image src="/images/market-tape-bars-v2.png" width={1536} height={1024} alt="" priority sizes="(max-width: 767px) 1px, (max-width: 916px) 220px, (max-width: 1333px) 24vw, 320px" />
+            <span className="cafe-art" />
           </div>
         </header>
 
-        <div className="tape-snapshot-context" aria-label="Snapshot dates">
+        <div className="tape-snapshot-context" role="group" aria-label="Snapshot dates">
           <p>{formatMarketSessionLabel(marketPriceDate(snapshot))}</p>
           <p>{formatPublishedLabel(snapshot.generated_at_utc)}</p>
-          <p className="tape-snapshot-kind">Scheduled snapshots, not live quotes.</p>
+          <p className="tape-snapshot-kind">Scheduled snapshot · No live quotes</p>
         </div>
         {oldSnapshot && <p role="status" className="mb-6 border-l-2 border-loss pl-4 text-sm leading-relaxed">This snapshot was published more than four days ago. Check the dates before using it. Lumen is paused until a newer snapshot is available; weekends and market holidays can explain some gaps.</p>}
 
@@ -99,11 +103,16 @@ export default async function Page() {
             </section>
 
             {/* Band 6 */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12" aria-label="Sector and cloud benchmarks">
-              <Sectors snapshot={snapshot} />
-              <div>
-                <CountriesGlobal meta={meta} />
-                <CloudValuations multiples={multiples} />
+            <section id="fund-rankings" tabIndex={-1} aria-label="Sector and cloud benchmarks" aria-describedby="rs1m-explained">
+              <p id="rs1m-explained" className="mb-5 max-w-prose leading-relaxed">
+                <strong>RS1M</strong> compares each fund’s return with SPY over 20 trading days, adjusted for the fund’s volatility. A positive score means it beat SPY. A negative score means it trailed. The scores aren’t percentages.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                <Sectors snapshot={snapshot} />
+                <div>
+                  <CountriesGlobal meta={meta} />
+                  <CloudValuations multiples={multiples} />
+                </div>
               </div>
             </section>
 
@@ -128,7 +137,7 @@ export default async function Page() {
               </p>
               <p className="text-[0.72rem] font-mono text-charcoal/65">
                 © 2026 Cloud &amp; Capital ·{' '}
-                <a href="https://cloudandcapital.com" className="hover:text-charcoal/65 transition-colors">cloudandcapital.com</a>
+                <a href="https://cloudandcapital.com/tools" className="underline">All free tools</a> · <a href="https://cloudandcapital.com" className="underline">Cloud &amp; Capital</a>
               </p>
             </div>
             <p className="text-[0.72rem] font-mono text-charcoal/65 mt-2">

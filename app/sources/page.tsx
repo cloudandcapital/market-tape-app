@@ -32,16 +32,16 @@ export default function SourcesPage() {
 
         {/* Header */}
         <header className="mb-10">
-          <h1 className="font-serif font-medium" style={{ fontSize: 'clamp(1.4rem, 3vw, 1.9rem)', color: 'var(--theme-ink, #191714)', lineHeight: 1.15 }}>
+          <Link href="/" className="source-home">← Back to Market Tape</Link>
+          <h1>
             Methodology &amp; Sources
           </h1>
           <p className="font-mono text-base text-charcoal/65 mt-2 leading-relaxed">
-            How the figures are calculated and where the information comes from. Market Tape brings together dated market snapshots,
-            cloud benchmarks, and AI infrastructure announcements to give context for your research and technology budget.
+            The ETF prices might be from yesterday. A cloud benchmark on the same page could be months older. Here’s where each number came from and which date goes with it.
           </p>
         </header>
 
-        <SectionTitle>Methodology at a Glance</SectionTitle>
+        <SectionTitle>What’s in the snapshot?</SectionTitle>
 
         <div className="space-y-4 font-mono text-base text-charcoal/65 leading-relaxed">
           <p>
