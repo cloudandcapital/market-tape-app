@@ -35,9 +35,9 @@ export default function SiteNav() {
   const mobileLinkCls = 'tape-mobile-link block px-7 py-[0.8rem] no-underline transition-colors duration-150'
 
   const navLinks = [
-    { label: 'Services', href: `${BASE}/services` },
-    { label: 'About',      href: `${BASE}/#about` },
-    { label: 'Guides & writing', href: `${BASE}/insights` },
+    { label: 'Work with me', href: `${BASE}/services` },
+    { label: 'About',      href: `${BASE}/about` },
+    { label: 'Writing', href: `${BASE}/insights` },
     { label: 'Contact', href: `${BASE}/#contact` },
   ]
 
@@ -57,7 +57,7 @@ export default function SiteNav() {
         aria-label="Primary navigation"
         onKeyDown={event => { if (event.key === 'Escape') closeMobile() }}
         className="tape-nav fixed top-0 left-0 right-0 z-50 flex items-center border-b border-black/[0.07]"
-        style={{ background: 'var(--theme-panel, rgba(245,238,233,0.96))', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
+        style={{ background: 'var(--cc-paper, #fff6ed)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
       >
         <div className="tape-nav-inner">
 
@@ -130,8 +130,9 @@ export default function SiteNav() {
 
       {/* Mobile panel */}
       {mobileOpen && (
-        <div
+        <nav
           id="mobile-navigation"
+          aria-label="Mobile menu"
           onKeyDown={event => { if (event.key === 'Escape') closeMobile() }}
           className="fixed left-0 right-0 z-40 overflow-y-auto"
           style={{ top: 'var(--tape-nav-height)', background: 'var(--theme-deep, #191714)', borderTop: '1px solid var(--theme-line, rgba(255,255,255,0.06))', boxShadow: '0 12px 32px rgba(0,0,0,0.2)', maxHeight: 'calc(100vh - var(--tape-nav-height))' }}
@@ -167,7 +168,7 @@ export default function SiteNav() {
               )}
             </li>
           </ul>
-        </div>
+        </nav>
       )}
     </>
   )

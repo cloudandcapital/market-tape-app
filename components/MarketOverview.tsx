@@ -13,8 +13,8 @@ export default function MarketOverview({ snapshot }: { snapshot: Snapshot }) {
   return (
     <>
     <dl className="tape-mobile-summary" aria-label="Quick dashboard summary">
-      <div><dt>Market breadth</dt><dd>{equity.positiveCount}/{equity.count}<span>ETFs with positive relative scores</span></dd></div>
-      <div><dt>Technology</dt><dd>{technology ? signedNumber(technology.rs1m) : 'Unavailable'}<span>XLK relative score</span></dd></div>
+      <div><dt>Market breadth</dt><dd>{equity.positiveCount}/{equity.count}<span>equity ETFs with positive relative scores</span></dd></div>
+      <div><dt>Technology</dt><dd>{technology ? signedNumber(technology.rs1m) : 'No score'}<span>XLK relative score</span></dd></div>
       <div><dt>Cost context</dt><dd>{BENCHMARKS.dataCenterConstructionYoY.numeric.vacancy_pct}%<span>Data center vacancy · H1 2026</span></dd></div>
     </dl>
     <section id="market-signals" className="tape-overview" aria-label="Primary market signals">
@@ -25,13 +25,13 @@ export default function MarketOverview({ snapshot }: { snapshot: Snapshot }) {
           <p className="tape-breadth-value">{equity.level}<span>/100</span></p>
           <div className="tape-breadth-context">
             <p className="tape-band">{equity.band}</p>
-            <p>{equity.positiveCount} of {equity.count} have positive RS1M scores.</p>
+            <p>{equity.positiveCount} of {equity.count} tracked equity ETFs have positive RS1M scores.</p>
           </div>
         </div>
         <div className="tape-breadth-bar" role="meter" aria-label="Tracked equity ETFs with positive RS1M scores" aria-valuemin={0} aria-valuemax={100} aria-valuenow={equity.level} aria-valuetext={`${equity.positiveCount} of ${equity.count} tracked equity ETFs, ${equity.level}%`}>
           <span style={{ width: `${equity.level}%` }} />
         </div>
-        <p className="tape-measure-note">A tracked sample of {equity.count} equity ETFs. SPY is the benchmark and is excluded. RS1M compares performance with SPY, adjusted for volatility.</p>
+        <p className="tape-measure-note">SPY is the benchmark, so it stays out of the count. RS1M compares each fund with SPY over 20 trading sessions and adjusts for volatility. A fund can beat SPY even when both fall.</p>
         <div className="tape-averages">
           <h3>Equity ETFs above averages</h3>
           <div><p>Above 20-day average</p><strong>{equity.above20d.toFixed(0)}%</strong></div>

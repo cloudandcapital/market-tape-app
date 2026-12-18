@@ -1,4 +1,5 @@
 :root {
+  --theme-sand: #82621d;
   --tape-panel: #fff;
   --tape-muted: #655e58;
   --tape-action: #4a6b5f;
@@ -84,7 +85,8 @@
 .tape-compute-table th:nth-child(8) { width: 12%; }
 .tape-compute-table td:last-child a { display: inline; white-space: normal; overflow-wrap: anywhere; line-height: 1.6; }
 .tape-table-hint { display: none; font-size: 14px; color: var(--tape-muted); margin-bottom: 12px; }
-.tape-sources { max-width: 76ch; margin-inline: auto; padding: 52px 24px; font-size: 16px; }
+/* 76 DM Sans zeroes at 0.684em each. Keep that width while the fallback font is visible. */
+.tape-sources { max-width: 51.984em; margin-inline: auto; padding: 52px 24px; font-size: 16px; }
 .tape-sources h1 { font-size: clamp(40px, 5vw, 62px) !important; font-weight: 400; letter-spacing: -.035em; }
 .tape-sources > header > p:last-child { font-size: 18px; line-height: 1.6; margin-top: 18px; }
 .tape-sources h2 { font-family: var(--font-playfair), Georgia, serif; font-size: 32px; line-height: 1.2; letter-spacing: -.015em; text-transform: none; color: var(--theme-ink, #24211e); }
@@ -245,4 +247,95 @@
  .tape-cost-context { grid-column: auto; padding-top: 20px; }
  .tape-connection-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
  .tape-connection-grid article + article { border-left: 0; border-top: 1px solid var(--rule-major); padding: 18px 0 0; }
+}
+
+/* The shared illustration and typography are local to this app. */
+@font-face{font-family:CCBodoni;font-weight:bold;font-style:normal;font-display:swap;src:url("/cafe/bodoni-bold.ttf") format("truetype")}
+@font-face{font-family:CCDisplay;font-weight:400;font-style:normal;font-display:swap;src:url("/cafe/playfair-regular.ttf") format("truetype")}
+@font-face{font-family:CCDisplay;font-weight:400;font-style:italic;font-display:swap;src:url("/cafe/playfair-italic.ttf") format("truetype")}
+@font-face{font-family:CCSans;font-weight:400;font-style:normal;font-display:swap;src:url("/cafe/dm-sans-regular.ttf") format("truetype")}
+@font-face{font-family:CCSans;font-weight:700;font-style:normal;font-display:swap;src:url("/cafe/dm-sans-bold.ttf") format("truetype")}
+@media screen{
+:root {--cc-serif: CCDisplay,Georgia,serif;--cc-sans: CCSans,Arial,sans-serif;--cc-brand: CCBodoni,Georgia,serif;--cc-green:#005431;--cc-line:#e39245;--cc-blush:#fce7e5;--cc-paper:#fff6ed}
+:root[data-color-mode="dark"] {--cc-green:#bce1c8;--cc-line:#ae7950;--cc-blush:#452e31;--cc-paper:#211f1d}
+.cafe-art {display:block;width:100%;aspect-ratio:1;pointer-events:none;background:url("/cafe/desk.webp") 47.8% 100% / 300% 200% no-repeat;filter:brightness(1.032);mix-blend-mode:darken}
+:root[data-color-mode="dark"] .cafe-art{display:none}
+:root {--font-playfair:var(--cc-serif);--font-inter:var(--cc-sans)}
+:root:not([data-color-mode="dark"]) {--background:var(--cc-paper);--foreground:#15140f;--tape-muted:#53493f;--tape-action:var(--cc-green);--rule-major:#dca777}
+:root:not([data-color-mode="dark"]) :is(body, .tape-nav, .tape-page-content main) {background-color:var(--cc-paper)}
+body .tape-nav {border-bottom:1px solid var(--cc-line)}
+.tape-nav .tape-wordmark {font:700 clamp(1.2rem,1.94vw,1.67rem)/1.12 var(--cc-brand);letter-spacing:-.045em}
+.tape-nav .tape-nav-title {font:400 clamp(1.15rem,2vw,1.65rem)/1.18 var(--cc-serif);letter-spacing:-.035em}
+body,.tape-page-content {font-family:var(--cc-sans)}
+.tape-shell .tape-hero {grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);min-height:0;padding:clamp(1.6rem,3vw,2.75rem) 0}
+.tape-shell .tape-hero h1,.tape-sources header h1 {font:400 clamp(3.2rem,5.5vw,5rem)/1.1 var(--cc-serif);letter-spacing:-.045em;text-wrap:balance}
+.tape-shell .tape-hero h1 em {color:var(--cc-green)}
+.tape-shell .tape-hero-copy>p {font-size:clamp(1.03rem,1.57vw,1.3rem);line-height:1.48;max-width:50ch}
+.tape-shell .tape-hero-art {display:block;width:min(85%,19.5rem);margin:auto;min-height:0;height:auto}
+.tape-shell .tape-snapshot-context {border-block:1px solid var(--cc-line);row-gap:.55em}
+.tape-shell .tape-hero-actions {gap:.35rem 1.4rem;margin-top:1rem}
+.tape-shell .tape-hero .tape-text-link {color:var(--cc-green);min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+.tape-shell .tape-universe-note {font-size:.95rem;line-height:1.55}
+.tape-sources :is(p,dd,dt,li) {font-family:var(--cc-sans);font-size:1.04rem;line-height:1.58}
+.tape-sources h2 {font:400 clamp(1.66rem,3vw,2.45rem)/1.12 var(--cc-serif);letter-spacing:-.035em;text-transform:none;color:var(--cc-green)}
+.tape-sources .source-home {display:inline-flex;align-items:center;min-height:44px;color:var(--cc-green);text-decoration:underline;text-underline-offset:.18em}
+:root[data-color-mode="dark"] .tape-shell .tape-hero {grid-template-columns:minmax(0,1fr)}
+:root[data-color-mode="dark"] .tape-shell .tape-hero-art {display:none}
+@media(max-width:767px){
+ .tape-shell .tape-hero {display:block;position:relative}
+ .tape-shell .tape-hero h1 {max-width:75%;font-size:clamp(2.1rem,7.25vw,3.35rem);text-wrap:pretty}
+ .tape-shell .tape-hero-art {position:absolute;top:1.72rem;right:0;width:22%;max-width:6.5rem}
+ .tape-shell .tape-hero-actions {display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+ .tape-sources header h1{font-size:clamp(2.2rem,7.8vw,3.2rem)}
+ :root[data-color-mode="dark"] .tape-shell .tape-hero h1{max-width:none}
+ .tape-nav .tape-wordmark {font-size:clamp(.99rem,4.2vw,1.3rem)}
+ .tape-nav .tape-nav-title {font-size:1.06rem}
+}
+@media(max-width:390px){.tape-nav .tape-nav-brand {gap:.4rem}.tape-nav .tape-nav-inner {gap:.5rem}}
+
+
+}
+
+.tape-shell .fund-jumps {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem;margin-top:1.05rem}
+.fund-jumps a {display:inline-flex;align-items:center;gap:.42rem;min-height:46px;font:700 1rem/1.35 var(--cc-sans);color:var(--cc-green);text-decoration:underline;text-underline-offset:.2em}
+.fund-jumps a:first-child {padding:.63rem 1rem;background:var(--cc-green);color:var(--cc-paper);border:1px solid transparent;border-radius:6px;text-decoration:none}
+.fund-jumps a:hover {text-decoration:underline;text-decoration-thickness:2px}
+.fund-jumps span {font-size:1.1em}
+.tape-shell .fund-jumps + .tape-hero-actions {margin-top:.42rem}
+#fund-rankings, #all-instruments [role="region"] {scroll-margin-top:calc(var(--tape-nav-height) + 1.25rem)}
+#fund-comparison {scroll-margin-top:calc(var(--tape-nav-height) + 5rem)}
+#all-instruments .instrument-compact, .instrument-hint {display:none}
+/* Keep each row identifiable without pinning the full instrument name. */
+@media screen and (max-width:807px) {
+  #all-instruments .instrument-full {display:none}
+  #all-instruments span.instrument-compact {display:inline}
+  #all-instruments :is(th,td).instrument-compact {display:table-cell;width:11.5rem}
+  #all-instruments [role="region"] {isolation:isolate;container-type:inline-size;scroll-padding-inline-start:4.75rem}
+  #all-instruments th:first-child {
+    position:sticky;left:0;z-index:1;width:4.5rem;min-width:4.5rem;
+    background:var(--cc-paper);white-space:nowrap;
+    padding-inline:3px 8px
+  }
+  #all-instruments th:first-child a:focus-visible {outline-offset:1px}
+ #all-instruments th:first-child::after {content:"";position:absolute;inset:0 0 0 auto;width:1px;background:var(--rule-major)}
+ /* Keep the final scores in whole columns at the right edge on phones. */
+ @container (max-width:31rem) {
+   #all-instruments :is(th,td).instrument-compact {min-width:11.5rem;padding-inline-start:.5rem}
+   #all-instruments tr > :nth-last-child(-n+5) {
+     --column:calc((100cqi - 4.5rem) / var(--shown, 3));
+     width:var(--column);min-width:var(--column);padding-inline:4px 7px
+   }
+ }
+ @container (min-width:22rem) {#all-instruments table {--shown:4}}
+ @container (min-width:27rem) {#all-instruments table {--shown:5}}
+}
+@media (max-width:807px) {
+  #all-instruments .instrument-date, #all-instruments .instrument-hint {display:block;position:sticky;left:0;max-width:calc(100vw - 5.5rem)}
+  #all-instruments .instrument-hint {margin-top:.45rem;color:var(--cc-green);font-weight:600}
+}
+.fund-jumps a:focus-visible, #fund-rankings:focus-visible, #fund-comparison:focus-visible, #all-instruments [role="region"]:focus-visible {outline:2px solid var(--cc-green);outline-offset:4px}
+@media(max-width:420px){
+  .tape-shell .fund-jumps {column-gap:.9rem}
+  .fund-jumps a {font-size:clamp(.875rem,4vw,1rem);gap:.25rem}
+  .fund-jumps a:first-child {padding-inline:.7rem}
 }
