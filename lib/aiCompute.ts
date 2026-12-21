@@ -26,8 +26,8 @@ export interface AiComputeRow {
   notes?: string
 }
 
-export const AI_COMPUTE_DATA_VERSION = '20260913a'
-export const AI_COMPUTE_LAST_UPDATED = 'October 23, 2026'
+export const AI_COMPUTE_DATA_VERSION = '20261220a'
+export const AI_COMPUTE_LAST_UPDATED = 'December 20, 2026'
 
 export const aiComputeData: AiComputeRow[] = [
   { buyer: 'OpenAI', provider: 'AWS (Trainium)', amount: '$138B', amountBillions: 138, amountBasis: 'company-disclosed', capacity: 'Approximately 2 GW Trainium in expanded agreement', capacityBasis: 'company-disclosed', term: 'Expansion over 8 years', announced: 'Feb 27, 2026', status: 'Signed', agreementType: 'compute/cloud service', sources: [{ label: 'OpenAI — $100B expansion', url: 'https://openai.com/index/amazon-partnership/', kind: 'primary' }, { label: 'OpenAI — original $38B', url: 'https://openai.com/index/aws-and-openai-partnership/', kind: 'primary' }], notes: 'OpenAI says the existing $38B AWS compute agreement was expanded by $100B, not replaced by it. $138B combines the original agreement and incremental expansion once; Amazon’s separate $50B equity investment in OpenAI is excluded. Do not add the 2 GW expansion capacity to unrelated infrastructure targets.' },
@@ -52,6 +52,26 @@ export const aiComputeData: AiComputeRow[] = [
   { buyer: 'OpenAI', provider: 'Cerebras Systems', amount: 'Undisclosed', amountBasis: 'undisclosed', capacity: '750 MW', capacityBasis: 'company-disclosed', term: 'Through 2028', announced: 'Jan 14, 2026', status: 'Announced', agreementType: 'compute/cloud service', sources: [{ label: 'OpenAI', url: 'https://openai.com/index/cerebras-partnership/', kind: 'primary' }] },
   { buyer: 'OpenAI', provider: 'SB Energy / NVIDIA (PORTS-Pike, Ohio)', amount: 'Undisclosed', amountBasis: 'undisclosed', capacity: '4.25 IT-GW initial; approximately 3.75–3.8 IT-GW optional; OpenAI describes the overall agreement as approximately 8 IT-GW', capacityBasis: 'company-disclosed', term: '20-year lease, phased availability beginning 2028', announced: 'Aug 17, 2026', status: 'Signed', agreementType: 'compute/cloud service', sources: [{ label: 'OpenAI', url: 'https://openai.com/index/openai-joins-ports-pike-project/', kind: 'primary' }, { label: 'NVIDIA News', url: 'https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute', kind: 'primary' }, { label: 'NVIDIA SEC 8-K (Aug 17, 2026)', url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm', kind: 'primary' }], notes: 'NVIDIA\'s $105B figure is a conditional residual-value guarantee, not compute value or committed spend; it is not reflected in the compute value field. NVIDIA\'s $1.5B investment in SB Energy is a separate equity transaction. This row is not merged into the existing OpenAI–NVIDIA Vera Rubin row because overlap between the two agreements has not been ruled out.' },
   { buyer: 'Google', provider: 'SpaceX / xAI', amount: '~$30B reported', amountBillions: 30, amountBasis: 'reported', capacity: 'Undisclosed', capacityBasis: 'undisclosed', term: '32 months reported', announced: 'Jun 5, 2026', status: 'Reported / in talks', agreementType: 'compute/cloud service', sources: [{ label: 'TechCrunch', url: 'https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/', kind: 'supplemental reported' }] },
+  {
+    buyer: 'Unidentified leading US AI company',
+    provider: 'Cloudflare',
+    amount: '$8.6B+',
+    amountBillions: 8.6,
+    amountIsLowerBound: true,
+    amountBasis: 'company-disclosed',
+    capacity: 'Undisclosed',
+    capacityBasis: 'undisclosed',
+    term: '7 years',
+    announced: 'Dec 14, 2026',
+    status: 'Signed',
+    agreementType: 'compute/cloud service',
+    sources: [
+      { label: 'Release', url: 'https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/', kind: 'primary' },
+      { label: 'Slides', url: 'https://www.cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf', kind: 'primary' },
+      { label: '8-K', url: 'https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm', kind: 'primary' },
+    ],
+    notes: 'The agreement includes about $7.9B for CPU infrastructure and more than $750M for cloud services. The contract value excludes Cloudflare’s estimated $2.3B in additional capital spending.',
+  },
 ]
 
 export function isDisclosedComparableSignedCompute(row: AiComputeRow): boolean {

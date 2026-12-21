@@ -251,17 +251,17 @@ fetchLiveMultiples().then(unavailable => {
   globalThis.fetch = originalFetch
 })
 const signedSummary = getSignedDollarSummary()
-if (signedSummary.totalBillions !== 265 || signedSummary.totalLabel !== '$265B+' || signedSummary.count !== 4) {
+if (signedSummary.totalBillions !== 273.6 || signedSummary.totalLabel !== '$273.6B+' || signedSummary.count !== 5) {
   throw new Error(`AI compute disclosed signed total is not reproducible: ${JSON.stringify(signedSummary)}`)
 }
 const reportedTrap = getSignedDollarSummary([...aiComputeData, { ...aiComputeData[0], buyer: 'Test reported', amountBillions: 999, amountBasis: 'reported' }])
-if (reportedTrap.totalBillions !== 265) throw new Error('A reported amount entered the disclosed signed total')
+if (reportedTrap.totalBillions !== signedSummary.totalBillions) throw new Error('A reported amount entered the disclosed signed total')
 const estimatedTrap = getSignedDollarSummary([...aiComputeData, { ...aiComputeData[0], buyer: 'Test estimated', amountBillions: 999, amountBasis: 'estimated' }])
-if (estimatedTrap.totalBillions !== 265) throw new Error('An estimated amount entered the disclosed signed total')
+if (estimatedTrap.totalBillions !== signedSummary.totalBillions) throw new Error('An estimated amount entered the disclosed signed total')
 const equityTrap = getSignedDollarSummary([...aiComputeData, { ...aiComputeData[0], buyer: 'Test equity', amountBillions: 999, agreementType: 'equity investment' }])
-if (equityTrap.totalBillions !== 265) throw new Error('An equity investment entered the compute total')
+if (equityTrap.totalBillions !== signedSummary.totalBillions) throw new Error('An equity investment entered the compute total')
 const statusTrap = getSignedDollarSummary([...aiComputeData, { ...aiComputeData[0], buyer: 'Test announced', amountBillions: 999, status: 'Announced' }])
-if (statusTrap.totalBillions !== 265) throw new Error('An unlike status entered the disclosed signed total')
+if (statusTrap.totalBillions !== signedSummary.totalBillions) throw new Error('An unlike status entered the disclosed signed total')
 const equityRows = aiComputeData.filter(row => row.equityInvestment)
 if (equityRows.length !== 2) throw new Error(`Expected exactly 2 rows with equityInvestment, found ${equityRows.length}`)
 const equityBuyers = equityRows.map(row => `${row.buyer}–${row.provider}`).sort()
@@ -276,9 +276,9 @@ const noEquityRows = aiComputeData.filter(row => !row.equityInvestment)
 if (noEquityRows.some(row => row.equityInvestmentBasis)) throw new Error('A row has equityInvestmentBasis without equityInvestment')
 
 // Row count and status distribution
-if (aiComputeData.length !== 22) throw new Error(`Expected 22 rows in aiComputeData, found ${aiComputeData.length}`)
+assert.equal(aiComputeData.length, 23, 'Expected 23 tracked deals')
 const statusCounts = aiComputeData.reduce<Record<string, number>>((acc, row) => { acc[row.status] = (acc[row.status] ?? 0) + 1; return acc }, {})
-if (statusCounts['Signed'] !== 11) throw new Error(`Expected 11 Signed rows, found ${statusCounts['Signed']}`)
+assert.equal(statusCounts['Signed'], 12, 'Expected 12 signed deals')
 if (statusCounts['Announced'] !== 4) throw new Error(`Expected 4 Announced rows, found ${statusCounts['Announced']}`)
 if (statusCounts['Target'] !== 2) throw new Error(`Expected 2 Target rows, found ${statusCounts['Target']}`)
 if (statusCounts['Reported / in talks'] !== 5) throw new Error(`Expected 5 Reported / in talks rows, found ${statusCounts['Reported / in talks']}`)
@@ -311,10 +311,23 @@ if (getSignedDollarSummary(aiComputeData.filter(row => row !== anthropicLambda))
 }
 const qualifyingRows = aiComputeData.filter(row => row.status === 'Signed' && row.amountBasis === 'company-disclosed' && row.agreementType === 'compute/cloud service' && typeof row.amountBillions === 'number')
 const qualifyingIds = qualifyingRows.map(row => `${row.buyer}–${row.provider}`).sort()
-const expectedQualifyingIds = ['Anthropic–AWS (Trainium / Inferentia)', 'Jane Street–CoreWeave', 'Meta–CoreWeave (Vera Rubin)', 'OpenAI–AWS (Trainium)'].sort()
+const expectedQualifyingIds = ['Anthropic–AWS (Trainium / Inferentia)', 'Jane Street–CoreWeave', 'Meta–CoreWeave (Vera Rubin)', 'OpenAI–AWS (Trainium)', 'Unidentified leading US AI company–Cloudflare'].sort()
 if (JSON.stringify(qualifyingIds) !== JSON.stringify(expectedQualifyingIds)) {
-  throw new Error(`Unexpected $265B+ qualifying rows: ${JSON.stringify(qualifyingIds)}`)
+  throw new Error(`Unexpected ${signedSummary.totalLabel} qualifying rows: ${JSON.stringify(qualifyingIds)}`)
 }
+const cloudflare = qualifyingRows.find(row => row.provider === 'Cloudflare')
+assert.ok(cloudflare, 'Cloudflare must qualify as signed, company-disclosed compute/cloud service')
+assert.equal(cloudflare.amount, '$8.6B+')
+assert.equal(cloudflare.capacity, 'Undisclosed')
+assert.equal(cloudflare.capacityBasis, 'undisclosed')
+assert.equal(cloudflare.term, '7 years')
+assert.equal(cloudflare.announced, 'Dec 14, 2026')
+const cloudflarePrimaryUrls = cloudflare.sources.filter(source => source.kind === 'primary').map(source => source.url)
+assert.deepEqual(new Set(cloudflarePrimaryUrls), new Set([
+  'https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/',
+  'https://www.cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf',
+  'https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm',
+]))
 const openAiAws = aiComputeData.find(row => row.buyer === 'OpenAI' && row.provider === 'AWS (Trainium)')
 if (!openAiAws || openAiAws.amountBillions !== 138 || openAiAws.sources.length !== 2) throw new Error('OpenAI–AWS original $38B and incremental $100B must be counted once')
 const firmus = aiComputeData.find(row => row.provider.includes('Firmus'))
@@ -333,9 +346,9 @@ if (portsPikeRow.amountBasis !== 'undisclosed') throw new Error('PORTS-Pike comp
 if (portsPikeRow.amountBillions !== undefined) throw new Error('PORTS-Pike must not carry a numeric compute amount')
 if (portsPikeRow.equityInvestment !== undefined) throw new Error('PORTS-Pike must not carry the NVIDIA $1.5B SB Energy investment as an equity field')
 const guaranteeTrap = getSignedDollarSummary([...aiComputeData, { ...aiComputeData[0], buyer: 'Test $105B guarantee', amountBillions: 105, amountBasis: 'company-disclosed', agreementType: 'equity investment' }])
-if (guaranteeTrap.totalBillions !== 265) throw new Error('The $105B conditional residual-value guarantee entered the compute total')
+if (guaranteeTrap.totalBillions !== signedSummary.totalBillions) throw new Error('The $105B conditional residual-value guarantee entered the compute total')
 const sbEnergyTrap = getSignedDollarSummary([...aiComputeData, { ...aiComputeData[0], buyer: 'Test $1.5B SB Energy equity', amountBillions: 1.5, amountBasis: 'company-disclosed', agreementType: 'equity investment' }])
-if (sbEnergyTrap.totalBillions !== 265) throw new Error('The NVIDIA $1.5B SB Energy equity investment entered the compute total')
+if (sbEnergyTrap.totalBillions !== signedSummary.totalBillions) throw new Error('The NVIDIA $1.5B SB Energy equity investment entered the compute total')
 
 if (!isStatusSafeAiComputeBrief(safeAiComputeFallback)) {
   throw new Error('AI compute fallback violates status-safe aggregation rules')

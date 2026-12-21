@@ -15,7 +15,8 @@ import AIComputeCommitments from '../components/AIComputeCommitments'
 import { CountriesGlobal } from '../components/SectorLeaders'
 import { equityBreadth } from '../lib/equityBreadth'
 import { numberTone, signedNumber } from '../lib/numberFormat'
-import { aiComputeData, getSignedDollarSummary } from '../lib/aiCompute'
+import { aiComputeData, getSignedDollarSummary, getStatusSafeAiComputeFallback } from '../lib/aiCompute'
+import SourcesPage from '../app/sources/page'
 import { buildContextData } from '../lib/marketContext'
 import { CloudValuations, FinOpsSignals, HyperscalerCapex } from '../components/IntelligentSignals'
 import MomentumLeaderboard from '../components/MomentumLeaderboard'
@@ -252,9 +253,30 @@ test('the full instrument table includes source instruments once and labels pric
 
 test('AI compute summary is fixed at every width and never claims a visitor budget horizon', () => {
   const html = renderToStaticMarkup(createElement(AIComputeCommitments))
-  assert.match(html, /\$265B\+/)
-  assert.match(html, /4 qualifying contracts/)
+  assert.match(html, /\$273\.6B\+ across 5 qualifying contracts/)
+  assert.ok(html.includes(getStatusSafeAiComputeFallback()))
   assert.doesNotMatch(html, /forcing|next 6 months|Loading AI|Refresh analysis/)
+})
+
+test('Cloudflare adds one disclosed lower bound, excluding provider capex and duplicate components', () => {
+  const rows = aiComputeData.filter(row => row.provider === 'Cloudflare')
+  assert.equal(rows.length, 1)
+  const [deal] = rows
+  assert.equal(deal.amountBillions, 8.6)
+  assert.equal(deal.amountIsLowerBound, true)
+  assert.equal(getSignedDollarSummary(rows).totalLabel, '$8.6B+')
+  const withoutDeal = getSignedDollarSummary(aiComputeData.filter(row => row !== deal))
+  assert.equal(withoutDeal.totalBillions, 265)
+  assert.equal(withoutDeal.count, 4)
+
+  const tracker = renderToStaticMarkup(createElement(AIComputeCommitments))
+  const sources = renderToStaticMarkup(createElement(SourcesPage))
+  assert.equal(sources.match(/Unidentified leading US AI company — Cloudflare/g)?.length, 1)
+  for (const source of deal.sources) {
+    const href = `href="${source.url}"`
+    assert.equal(tracker.split(href).length - 1, 2) // Desktop table and mobile card
+    assert.equal(sources.split(href).length - 1, 1)
+  }
 })
 
 test('analysis context uses equity breadth and includes Treasury yields and infrastructure ETF price moves', () => {
@@ -289,5 +311,5 @@ test('a cancellable monthly compute agreement is sourced to the filing and never
   assert.equal(row.amountBasis, 'undisclosed')
   assert.equal(row.amountBillions, undefined)
   assert.ok(row.sources.some(source => source.url.includes('sec.gov/Archives')))
-  assert.equal(getSignedDollarSummary().totalBillions, 265)
+  assert.equal(getSignedDollarSummary().totalBillions, getSignedDollarSummary(aiComputeData.filter(entry => entry !== row)).totalBillions)
 })
