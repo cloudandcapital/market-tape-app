@@ -24,7 +24,7 @@ import { GET as getRetiredMorningBrief } from '../app/api/morning-brief/route'
 import { IntelligentCtx } from '../components/IntelligentProvider'
 import type { Meta, Snapshot, SnapshotRow } from '../lib/types'
 import type { BriefResponse } from '../lib/intelligentTypes'
-import type { LiveMultiples } from '../lib/liveMultiples'
+import { fetchLiveMultiples, type LiveMultiples } from '../lib/liveMultiples'
 
 function fixture() {
   const row = (ticker: string, rs1m: number): SnapshotRow => ({ ticker, name: ticker, short_name: ticker, last: 100,
@@ -109,6 +109,40 @@ test('a falling relative score does not become a falling ETF price or a widening
   assert.doesNotMatch(html, /Widening|Tight|Falling/)
 })
 
+test('forward multiples need valid growth for at least half of each basket', async t => {
+  const inputs = new Map<string, [unknown, unknown]>()
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    const ticker = new URL(url).pathname.split('/').pop()!
+    const [salesMultiple, growth] = inputs.get(ticker) ?? []
+    return Response.json({ quoteSummary: { result: [{
+      defaultKeyStatistics: { priceToSalesTrailing12Months: { raw: salesMultiple } },
+      financialData: { revenueGrowth: { raw: growth } },
+    }] } })
+  })
+
+  inputs.set('AMZN', [12, 0.2])
+  inputs.set('MSFT', [12, 0.2])
+  inputs.set('GOOGL', [12, undefined])
+  inputs.set('ORCL', [12, null])
+  const half = await fetchLiveMultiples()
+  assert.equal(half.publicCloud, '~10.0×')
+  assert.equal(half.baskets.publicCloud.source, 'live')
+  assert.match(renderToStaticMarkup(createElement(CloudValuations, { multiples: half })), /~10\.0×/)
+
+  inputs.set('MSFT', [12, 0])
+  assert.equal((await fetchLiveMultiples()).publicCloud, '~11.0×')
+  inputs.set('MSFT', [12, -0.25])
+  assert.equal((await fetchLiveMultiples()).publicCloud, '~13.0×')
+
+  for (const invalid of [[12, -0.4], [12, 2], [12, 3], [12, '0.2'], ['12', 0.2], [0, 0.2]] as const) {
+    inputs.set('MSFT', [...invalid])
+    const sparse = await fetchLiveMultiples()
+    assert.equal(sparse.publicCloud, 'Unavailable')
+    assert.equal(sparse.baskets.publicCloud.source, 'fallback')
+    assert.equal(renderToStaticMarkup(createElement(CloudValuations, { multiples: sparse })), '')
+  }
+})
+
 test('a cached model cannot replace a real valuation value', () => {
   const multiples: LiveMultiples = { publicCloud: '~9.1×', saas: 'Unavailable', aiInfra: 'Unavailable', asOf: '2026-10-22', source: 'fallback', baskets: {
     publicCloud: { source: 'live', dataAsOf: '2026-10-22' }, saas: { source: 'fallback', dataAsOf: '2026-04-24' }, aiInfra: { source: 'fallback', dataAsOf: '2026-04-24' },
@@ -161,6 +195,9 @@ test('Oracle Q2 FY2027 separates capex guidance from net cash outlay', () => {
   assert.match(notes, /\$638B in remaining performance obligations \(RPO\)/)
   assert.match(notes, /FY2027 capex guidance of \$90–95B/)
   assert.match(notes, /net cash outlay for capex of approximately \$70B/)
+  const sources = renderToStaticMarkup(createElement(SourcesPage))
+  assert.match(sources, /Oracle — Q2 FY2027 results<\/a><time [^>]*dateTime="2026-12-14">Filed Dec 14, 2026<\/time>/)
+  assert.match(sources, />Full review Nov 8, 2026<\/span> · <span\b[^>]*>Next review Feb 6, 2027<\/span>/)
 })
 
 test('dashboard, cached Lumen display and prompt follow the GPU record across reviews', () => {
@@ -267,6 +304,16 @@ test('AI compute summary is fixed at every width and never claims a visitor budg
   assert.match(html, /\$273\.6B\+ across 5 qualifying contracts/)
   assert.ok(html.includes(getStatusSafeAiComputeFallback()))
   assert.doesNotMatch(html, /forcing|next 6 months|Loading AI|Refresh analysis/)
+})
+
+test('Sources labels deal terms and keeps each disclosure qualifier once', () => {
+  const html = renderToStaticMarkup(createElement(SourcesPage))
+  assert.doesNotMatch(html, /undisclosed \(undisclosed\)|reported \(reported\)|Announced · [^<]+ · announced/i)
+  assert.equal((html.match(/<dt>Term<\/dt>/g) ?? []).length, aiComputeData.length)
+  assert.ok(html.includes('OpenAI allocation undisclosed'))
+  assert.ok(html.includes('~$45B reported'))
+  assert.ok(html.includes('$8.6B+ (company-disclosed)'))
+  assert.ok(html.includes('300+ MW / 220,000+ GPUs; Colossus II allocation undisclosed (company-disclosed)'))
 })
 
 test('Cloudflare adds one disclosed lower bound, excluding provider capex and duplicate components', () => {
