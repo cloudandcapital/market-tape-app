@@ -5,15 +5,28 @@
 //   - Live stock market data (prices, live P/S multiples) → lib/liveMultiples.ts
 //   - yFinance pipeline data → fetched via lib/data.ts
 //
-// Run `npm run check-benchmarks` to see freshness status.
+// Run `npm run check-benchmarks` for review dates. Add `-- --earnings` to check SEC filings.
 // See BENCHMARKS-MAINTENANCE.md for the update protocol.
+
+export interface EarningsFiling {
+  cik: string
+  accession: string
+  filed: string // SEC filing date, independent of the full benchmark review
+}
+
+export interface BenchmarkSource {
+  label: string
+  url: string
+  earnings?: EarningsFiling
+}
 
 export interface Benchmark {
   value: string                                                              // human-readable string used in UI + prompts
   numeric?: number | { min: number; max: number } | Record<string, number>  // machine-readable form for comparisons
   source: string                                                             // citation or "Industry consensus — needs verification"
   sourceUrl: string                                                          // direct link to report/post; empty if unverified
-  sourceLinks?: { label: string; url: string }[]                             // separately linked when multiple sources support distinct claims
+  sourceLinks?: BenchmarkSource[]                                            // separate links for multi-source benchmarks
+  earnings?: EarningsFiling                                                  // for a single earnings source
   lastUpdated: string                                                        // YYYY-MM-DD — date this entry was last confirmed
   nextReviewDue: string                                                      // YYYY-MM-DD — when to recheck the value
   reviewCadence: 'monthly' | 'quarterly' | 'semi-annual'
@@ -76,12 +89,27 @@ export const BENCHMARKS = {
     source: 'Amazon Q3 2026 results; Microsoft FY2027 Q1 earnings; Alphabet Q3 2026 earnings; Meta Q3 2026 results; Oracle Q2 FY2027 results',
     sourceUrl: 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/',
     sourceLinks: [
-      { label: 'Amazon — Q3 2026 results', url: 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/' },
-      { label: 'Microsoft — FY2027 Q1 earnings', url: 'https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1' },
-      { label: 'Alphabet — Q3 2026 earnings call', url: 'https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx' },
-      { label: 'Meta — Q3 2026 results', url: 'https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx' },
+      {
+        label: 'Amazon — Q3 2026 results', url: 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/',
+        earnings: { cik: '0001018724', accession: '0001018724-26-000038', filed: '2026-10-29' },
+      },
+      {
+        label: 'Microsoft — FY2027 Q1 earnings', url: 'https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1',
+        earnings: { cik: '0000789019', accession: '0001193125-26-436122', filed: '2026-10-28' },
+      },
+      {
+        label: 'Alphabet — Q3 2026 earnings call', url: 'https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx',
+        earnings: { cik: '0001652044', accession: '0001652044-26-000080', filed: '2026-10-28' },
+      },
+      {
+        label: 'Meta — Q3 2026 results', url: 'https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx',
+        earnings: { cik: '0001326801', accession: '0001628280-26-066700', filed: '2026-10-21' },
+      },
       { label: 'AWS & NVIDIA — 2 million additional GPUs', url: 'https://nvidianews.nvidia.com/news/aws-and-nvidia-to-deliver-2-million-additional-gpus-and-next-generation-infrastructure-for-agentic-and-physical-ai' },
-      { label: 'Oracle — Q2 FY2027 results', url: 'https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx' },
+      {
+        label: 'Oracle — Q2 FY2027 results', url: 'https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx',
+        earnings: { cik: '0001341439', accession: '0001193125-26-495937', filed: '2026-12-14' },
+      },
       { label: 'Google — Finland AI infrastructure', url: 'https://www.googlecloudpresscorner.com/2026-09-09-Google-Deepens-Commitment-to-Finland-with-Two-Year-EUR13-Billion-investment-in-AI-Infrastructure' },
     ],
     lastUpdated: '2026-11-08',
@@ -97,6 +125,7 @@ export const BENCHMARKS = {
     numeric: { q3_dc_revenue_b: 107.6, q3_total_revenue_b: 115.8, q4_guidance_b: 130 },
     source: 'NVIDIA Q3 FY2027 earnings (reported November 17, 2026)',
     sourceUrl: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/',
+    earnings: { cik: '0001045810', accession: '0001045810-26-000088', filed: '2026-11-17' },
     lastUpdated: '2026-11-29',
     nextReviewDue: '2027-02-27',
     reviewCadence: 'quarterly',

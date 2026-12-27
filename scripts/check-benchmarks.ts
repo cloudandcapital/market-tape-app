@@ -1,9 +1,9 @@
 #!/usr/bin/env tsx
-// Usage: npm run check-benchmarks
-// Reads lib/industryBenchmarks.ts and reports freshness of every benchmark.
-// Exits with code 1 if any benchmark is overdue (useful in pre-deploy CI checks).
+// Usage: npm run check-benchmarks [-- --earnings]
+// Review dates and offline checks run by default. Only --earnings reads SEC submissions.
 
 import assert from 'node:assert/strict'
+import { checkEarnings, earningsSources } from './earnings'
 import { APIError } from '@anthropic-ai/sdk'
 import { sanitizeProviderMessage, summarizeProviderError } from '../lib/providerError'
 import { createElement } from 'react'
@@ -20,6 +20,8 @@ import { enforceDecisionGuardrail, enforceInterpretationGuardrails, removeUnsupp
 
 // Source-backed actuals and forecast must stay in their respective quarters.
 const nvidia = BENCHMARKS.nvidiaDcRevenue
+assert.deepEqual(earningsSources.map(source => source.cik).sort(),
+  ['0000789019', '0001018724', '0001045810', '0001326801', '0001341439', '0001652044'])
 assert.deepEqual(nvidia.numeric, { q3_dc_revenue_b: 107.6, q3_total_revenue_b: 115.8, q4_guidance_b: 130 })
 assert.equal(nvidia.sourceUrl, 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/')
 assert.equal(nvidia.source, 'NVIDIA Q3 FY2027 earnings (reported November 17, 2026)')
@@ -240,7 +242,7 @@ for (const [basket, fallback] of Object.entries(QUARTERLY_MULTIPLES)) {
 }
 const originalFetch = globalThis.fetch
 globalThis.fetch = async () => new Response(null, { status: 503 })
-fetchLiveMultiples().then(unavailable => {
+const fallbackCheck = fetchLiveMultiples().then(unavailable => {
   if (unavailable.asOf !== '2026-04-24' || unavailable.source !== 'fallback') throw new Error('Fallback data was stamped with the request date')
   for (const basket of ['publicCloud', 'saas', 'aiInfra'] as const) {
     if (unavailable[basket] !== 'Unavailable' || unavailable.baskets[basket].dataAsOf !== '2026-04-24' || unavailable.baskets[basket].source !== 'fallback') {
@@ -364,7 +366,7 @@ for (const unsafeBrief of [
   }
 }
 
-console.log(`\n${BOLD}Industry Benchmarks — Freshness Report${RESET}`)
+console.log(`\n${BOLD}Industry Benchmarks — Review Schedule${RESET}`)
 console.log(`${DIM}Run date: ${todayStr} · ${entries.length} benchmarks · warn threshold: ${WARN_DAYS} days${RESET}\n`)
 
 for (const [key, bm] of entries) {
@@ -387,7 +389,7 @@ for (const [key, bm] of entries) {
   } else {
     icon = '🟢'
     color = GREEN
-    statusLabel = `FRESH — ${days} days remaining`
+    statusLabel = `ON SCHEDULE — ${days} days remaining`
   }
 
   console.log(`${icon} ${color}${BOLD}${key}${RESET}`)
@@ -407,10 +409,23 @@ if (overdueCount > 0) {
   console.log(`\n${RED}${BOLD}⚠  ${overdueCount} benchmark${overdueCount !== 1 ? 's are' : ' is'} OVERDUE.${RESET}`)
   console.log(`${RED}   Update lib/industryBenchmarks.ts before deploying to production.${RESET}`)
   console.log(`${RED}   See BENCHMARKS-MAINTENANCE.md for the update protocol.${RESET}\n`)
-  process.exit(1)
+  process.exitCode = 1
 } else if (dueSoonCount > 0) {
   console.log(`\n${YELLOW}${BOLD}△  ${dueSoonCount} benchmark${dueSoonCount !== 1 ? 's are' : ' is'} due within ${WARN_DAYS} days.${RESET}`)
   console.log(`${YELLOW}   Consider updating before they go stale.${RESET}\n`)
 } else {
-  console.log(`\n${GREEN}${BOLD}✓  All ${entries.length} benchmarks are fresh.${RESET}\n`)
+  console.log(`\n${GREEN}${BOLD}✓  All ${entries.length} benchmark reviews are on schedule.${RESET}\n`)
 }
+
+// Wait for the offline fallback test to restore fetch before requesting any filing.
+fallbackCheck.then(async () => {
+  if (!process.argv.includes('--earnings')) {
+    console.log('Earnings filings unchecked. Run npm run check-benchmarks -- --earnings to compare with the SEC.')
+    return
+  }
+  const status = await checkEarnings()
+  if (status) process.exitCode = status
+}).catch(error => {
+  console.error(error)
+  process.exitCode = 2
+})

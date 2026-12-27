@@ -1,6 +1,6 @@
-import { BENCHMARKS } from '@/lib/industryBenchmarks'
+import { BENCHMARKS, type BenchmarkSource } from '@/lib/industryBenchmarks'
 import { BASKETS } from '@/lib/liveMultiples'
-import { aiComputeData } from '@/lib/aiCompute'
+import { aiComputeData, type ProvenanceBasis } from '@/lib/aiCompute'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -11,6 +11,10 @@ export const metadata: Metadata = {
 
 function formatDate(isoDate: string): string {
   return new Date(`${isoDate}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+}
+
+function withBasis(value: string, basis: ProvenanceBasis): string {
+  return value.toLowerCase().split(/[^a-z-]+/).includes(basis) ? value : `${value} (${basis})`
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -115,9 +119,15 @@ export default function SourcesPage() {
           <div>
             <p className="font-mono text-base tracking-[0.1em] uppercase text-charcoal/65 mb-1.5">Valuation Multiples (availability varies)</p>
             <p className="font-mono text-base text-charcoal/65 mb-2">
-              Approximate NTM P/S computed as: TTM P/S ÷ (1 + trailing revenue growth).
-              Equal-weighted median across each basket. Labeled with ~ to communicate approximation.
-              Yahoo Finance basket requests are cached for 30 minutes. If a basket cannot be fetched, its current multiple is shown as Unavailable; the archived April 24, 2026 quarterly fallback is not presented as current market data. The valuation API reports source and data date separately for each basket. The dashboard hides this section when all three current baskets are unavailable; it does not substitute archived numbers.
+              To estimate the price-to-sales ratio for the next 12 months (NTM P/S), we divide each company’s trailing P/S by
+              one plus its trailing revenue growth rate. We require a positive P/S and growth above −40% and below 200%.
+              Zero growth counts. Missing growth excludes the company.
+            </p>
+            <p className="font-mono text-base text-charcoal/65 mb-2">
+              We show the median estimate (~) only when at least half the companies in the basket qualify.
+              Otherwise the basket shows Unavailable. If all three are unavailable, the dashboard hides the section.
+              Yahoo Finance requests are cached for 30 minutes. The API identifies each basket’s source and gives
+              the retrieval time for live estimates or the April 24, 2026 date for archived figures.
             </p>
             <div className="space-y-2 pl-3" style={{ borderLeft: '2px solid rgba(0,0,0,0.08)' }}>
               {Object.entries(BASKETS).map(([key, basket]) => (
@@ -140,7 +150,7 @@ export default function SourcesPage() {
         <SectionTitle>AI Compute Commitments</SectionTitle>
 
         <p className="font-mono text-base text-charcoal/65 leading-relaxed mb-5">
-          This major-deal tracker is compiled manually from public announcements and press releases.
+          This major-deal tracker is compiled manually. Dates refer to public announcements or reports.
           Each row is sourced and classified individually: <span className="text-charcoal/75">Signed</span> means an
           executed agreement is confirmed; <span className="text-charcoal/75">Announced</span> means the parties publicly
           described a deal or partnership without equivalent confirmation of execution; <span className="text-charcoal/75">Target</span>{' '}
@@ -163,19 +173,24 @@ export default function SourcesPage() {
           {aiComputeData.map((row, i) => (
             <div key={i} className="flex flex-col items-start gap-2 py-2 sm:flex-row sm:justify-between sm:gap-4" style={{ borderBottom: '1px solid var(--theme-line, rgba(0,0,0,0.06))' }}>
               <div className="min-w-0 max-w-full">
-                <p className="font-mono text-base font-medium text-charcoal/80">
+                <p className="font-mono text-base font-semibold text-charcoal/90">
                   {row.buyer} — {row.provider}
                 </p>
                 <p className="font-mono text-base text-charcoal/65">
-                  {row.status} · {row.agreementType} · value: {row.amount} ({row.amountBasis}) · capacity: {row.capacity} ({row.capacityBasis}) · {row.term} · announced {row.announced}
+                  {row.status} · {row.agreementType} · <span className="inline-block">{row.announced}</span>
                 </p>
+                <dl className="mt-1 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-3 text-charcoal/75">
+                  <dt>Value</dt><dd>{withBasis(row.amount, row.amountBasis)}</dd>
+                  <dt>Capacity</dt><dd>{withBasis(row.capacity, row.capacityBasis)}</dd>
+                  <dt>Term</dt><dd>{row.term}</dd>
+                </dl>
                 {row.notes && (
                   <p className="font-mono text-base text-charcoal/65 italic mt-0.5 leading-relaxed">
                     {row.notes}
                   </p>
                 )}
               </div>
-              <div className="flex min-w-0 max-w-full flex-col items-start mt-0.5 sm:flex-shrink-0 sm:items-end">
+              <div className="flex min-w-0 max-w-full flex-col items-start mt-0.5 sm:max-w-[36%] sm:shrink-0 sm:items-end sm:text-right">
                 {row.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="max-w-full break-words font-mono text-base tracking-[0.08em] uppercase transition-colors text-charcoal/65 hover:text-charcoal/65 sm:text-right [overflow-wrap:anywhere]">{source.label} · {source.kind} ↗</a>)}
               </div>
             </div>
@@ -198,10 +213,9 @@ export default function SourcesPage() {
           >
             lib/industryBenchmarks.ts
           </a>
-          . Each entry records its last update, next review date, and review cadence. The automated freshness check warns
-          within 14 days of a due date and fails once a benchmark is overdue. Run{' '}
-          <code className="font-mono text-base bg-charcoal/6 px-1 py-0.5 rounded-sm">npm run check-benchmarks</code>
-          {' '}to see current freshness status.
+          . The full review date covers the entire benchmark. An individual company may report new results
+          between reviews. The filing date beside an earnings source shows when the company filed those results with the SEC.
+          The review checker flags benchmarks due within 14 days.
         </p>
 
         <div className="space-y-5">
@@ -213,7 +227,12 @@ export default function SourcesPage() {
               </div>
               <div className="space-y-0.5">
                 {'sourceLinks' in bm && bm.sourceLinks ? (
-                  <div>{bm.sourceLinks.map((source: { label: string; url: string }) => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="block font-mono text-base text-charcoal/65 hover:text-charcoal/75 underline transition-colors">{source.label}</a>)}</div>
+                  <div className="space-y-1.5">{bm.sourceLinks.map((source: BenchmarkSource) => (
+                    <p key={source.url} className="flex flex-col text-charcoal/75 sm:flex-row sm:justify-between sm:gap-x-3">
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-charcoal/75 underline transition-colors">{source.label}</a>
+                      {source.earnings && <time className="shrink-0 text-charcoal/65" dateTime={source.earnings.filed}>Filed {formatDate(source.earnings.filed)}</time>}
+                    </p>
+                  ))}</div>
                 ) : bm.sourceUrl ? (
                   <a
                     href={bm.sourceUrl}
@@ -225,8 +244,9 @@ export default function SourcesPage() {
                 ) : (
                   <p className="font-mono text-base text-charcoal/65">{bm.source}</p>
                 )}
-                <p className="font-mono text-base text-charcoal/65">
-                  Updated {formatDate(bm.lastUpdated)} · Next review {formatDate(bm.nextReviewDue)} · {bm.reviewCadence}
+                <p className="font-mono text-base text-charcoal/75">
+                  <span className="inline-block">{key === 'hyperscalerCapexTrend' ? 'Full review' : 'Updated'} {formatDate(bm.lastUpdated)}</span>
+                  {' · '}<span className="inline-block">Next review {formatDate(bm.nextReviewDue)}</span> · {bm.reviewCadence}
                 </p>
                 <p className="font-mono text-base text-charcoal/65 italic leading-relaxed">{bm.notes}</p>
               </div>

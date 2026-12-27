@@ -78,18 +78,12 @@ async function fetchTickerMultiple(ticker: string): Promise<number | null> {
     const result = json?.quoteSummary?.result?.[0]
     if (!result) return null
 
-    const ttmPS: number | undefined =
-      result.defaultKeyStatistics?.priceToSalesTrailing12Months?.raw
-    if (!ttmPS || ttmPS <= 0) return null
-
-    // Adjust TTM → approximate NTM using trailing revenue growth.
-    // Only apply if growth is in a sane range (–40% to +200%).
-    const growth: number | undefined = result.financialData?.revenueGrowth?.raw
-    if (growth !== undefined && growth > -0.4 && growth < 2.0) {
-      return ttmPS / (1 + growth)
-    }
-
-    return ttmPS
+    const ttmPS: unknown = result.defaultKeyStatistics?.priceToSalesTrailing12Months?.raw
+    const growth: unknown = result.financialData?.revenueGrowth?.raw
+    if (typeof ttmPS !== 'number' || !Number.isFinite(ttmPS) || ttmPS <= 0) return null
+    // An unadjusted trailing multiple would silently assume zero growth.
+    if (typeof growth !== 'number' || !Number.isFinite(growth) || growth <= -0.4 || growth >= 2) return null
+    return ttmPS / (1 + growth)
   } catch {
     return null
   }
