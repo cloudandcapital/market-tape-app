@@ -152,6 +152,17 @@ test('hyperscaler benchmark carries the completed Q3 earnings refresh', () => {
   assert.ok(benchmark.sourceLinks?.some(link => link.label === 'Meta — Q3 2026 results'))
 })
 
+test('Oracle Q2 FY2027 separates capex guidance from net cash outlay', () => {
+  const { source, sourceLinks, notes } = BENCHMARKS.hyperscalerCapexTrend
+  assert.match(source, /Oracle Q2 FY2027 results/)
+  assert.equal(sourceLinks.find(link => link.label === 'Oracle — Q2 FY2027 results')?.url,
+    'https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx')
+  assert.match(notes, /Q2 FY2027 cloud infrastructure \(IaaS\) revenue of \$10\.0B \(\+146% YoY\)/)
+  assert.match(notes, /\$638B in remaining performance obligations \(RPO\)/)
+  assert.match(notes, /FY2027 capex guidance of \$90–95B/)
+  assert.match(notes, /net cash outlay for capex of approximately \$70B/)
+})
+
 test('dashboard, cached Lumen display and prompt follow the GPU record across reviews', () => {
   const gpu = BENCHMARKS.gpuSupplyStatus
   const original = gpu.lastUpdated

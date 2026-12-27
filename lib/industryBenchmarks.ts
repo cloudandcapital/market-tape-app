@@ -73,7 +73,7 @@ export const BENCHMARKS = {
 
   hyperscalerCapexTrend: {
     value: 'Expanding',
-    source: 'Amazon Q3 2026 results; Microsoft FY2027 Q1 earnings; Alphabet Q3 2026 earnings; Meta Q3 2026 results; Oracle Q1 FY2027 results',
+    source: 'Amazon Q3 2026 results; Microsoft FY2027 Q1 earnings; Alphabet Q3 2026 earnings; Meta Q3 2026 results; Oracle Q2 FY2027 results',
     sourceUrl: 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/',
     sourceLinks: [
       { label: 'Amazon — Q3 2026 results', url: 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/' },
@@ -81,13 +81,13 @@ export const BENCHMARKS = {
       { label: 'Alphabet — Q3 2026 earnings call', url: 'https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx' },
       { label: 'Meta — Q3 2026 results', url: 'https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx' },
       { label: 'AWS & NVIDIA — 2 million additional GPUs', url: 'https://nvidianews.nvidia.com/news/aws-and-nvidia-to-deliver-2-million-additional-gpus-and-next-generation-infrastructure-for-agentic-and-physical-ai' },
-      { label: 'Oracle — Q1 FY2027 results', url: 'https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx' },
+      { label: 'Oracle — Q2 FY2027 results', url: 'https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx' },
       { label: 'Google — Finland AI infrastructure', url: 'https://www.googlecloudpresscorner.com/2026-09-09-Google-Deepens-Commitment-to-Finland-with-Two-Year-EUR13-Billion-investment-in-AI-Infrastructure' },
     ],
     lastUpdated: '2026-11-08',
     nextReviewDue: '2027-02-06',
     reviewCadence: 'quarterly',
-    notes: 'Latest 2026 guidance and disclosures support an Expanding classification. Amazon continues to expect approximately $220B of 2026 cash capital expenditures; AWS Q3 sales reached $46.0B (+39% YoY). Microsoft reported $45.2B of FY2027 Q1 capex, expects Q2 above $50B, and now expects approximately $170B for calendar 2026 because some third-party capacity deliveries shifted later. Alphabet reported $51.4B of Q3 capex, kept full-year guidance at $195–205B, and said third-party compute began coming online at the end of Q3 amid supply constraints. Meta expects $135–145B, narrowed on October 21 from $130–145B. Oracle Q1 FY2027 cloud infrastructure revenue was $7.4B (+121% YoY); RPO $664B, with more than $30B of new AI cloud bookings, 850 MW of added data-center capacity and over 300,000 GPUs delivered since Q4. Those Oracle aggregates are not individual customer compute contract values. Google Finland and the AWS/NVIDIA GPU plan remain capacity context, not signed customer-deal totals. Values: Expanding / Stable / Contracting.',
+    notes: 'Latest 2026 guidance and disclosures support an Expanding classification. Amazon continues to expect approximately $220B of 2026 cash capital expenditures; AWS Q3 sales reached $46.0B (+39% YoY). Microsoft reported $45.2B of FY2027 Q1 capex, expects Q2 above $50B, and now expects approximately $170B for calendar 2026 because some third-party capacity deliveries shifted later. Alphabet reported $51.4B of Q3 capex, kept full-year guidance at $195–205B, and said third-party compute began coming online at the end of Q3 amid supply constraints. Meta expects $135–145B, narrowed on October 21 from $130–145B. On December 14, 2026, Oracle reported Q2 FY2027 cloud infrastructure (IaaS) revenue of $10.0B (+146% YoY) and $638B in remaining performance obligations (RPO). Oracle reaffirmed FY2027 capex guidance of $90–95B and expects net cash outlay for capex of approximately $70B after customer prepayments and financing adjustments. These figures are excluded from individual deal totals. Google Finland and the AWS/NVIDIA GPU plan remain capacity context, not signed customer-deal totals. Values: Expanding / Stable / Contracting.',
   } satisfies Benchmark,
 
   // ─── NVIDIA Data Center Revenue ───────────────────────────────────────────
