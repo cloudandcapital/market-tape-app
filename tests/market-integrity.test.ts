@@ -197,7 +197,7 @@ test('Oracle Q2 FY2027 separates capex guidance from net cash outlay', () => {
   assert.match(notes, /net cash outlay for capex of approximately \$70B/)
   const sources = renderToStaticMarkup(createElement(SourcesPage))
   assert.match(sources, /Oracle — Q2 FY2027 results<\/a><time [^>]*dateTime="2026-12-14">Filed Dec 14, 2026<\/time>/)
-  assert.ok(sources.replace(/<[^>]*>/g, '').includes('Full review Nov 8, 2026 · Next review Feb 6, 2027'))
+  assert.match(sources, />Full review Nov 8, 2026<\/span> · <span\b[^>]*>Next review Feb 6, 2027<\/span>/)
 })
 
 test('dashboard, cached Lumen display and prompt follow the GPU record across reviews', () => {
